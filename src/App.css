@@ -1,38 +1,367 @@
-.App {
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  font-family: 'Montserrat', sans-serif;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.wedding-page {
   min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  background:
+    radial-gradient(ellipse at center, #65202e 0%, #36121f 55%, #1e0c16 100%);
+  color: #f7e9ca;
+  padding: 35px 15px;
 }
 
-.App-link {
-  color: #61dafb;
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.glow-one {
+  width: 300px;
+  height: 300px;
+  background: #b87c43;
+  opacity: 0.13;
+  top: 10%;
+  left: -120px;
+}
+
+.glow-two {
+  width: 350px;
+  height: 350px;
+  background: #a52c4d;
+  opacity: 0.13;
+  bottom: 5%;
+  right: -150px;
+}
+
+.top-label {
+  position: absolute;
+  top: 35px;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #d9b77d;
+  z-index: 10;
+}
+
+.top-label span {
+  margin: 0 10px;
+}
+
+.main-heading {
+  text-align: center;
+  z-index: 2;
+  margin-bottom: 40px;
+}
+
+.main-heading p {
+  font-size: 9px;
+  letter-spacing: 5px;
+  color: #d7b47b;
+  margin-bottom: 12px;
+}
+
+.main-heading h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(48px, 8vw, 78px);
+  font-weight: 400;
+  color: #f8e8c7;
+}
+
+.heading-line {
+  color: #c99c5a;
+  margin: 8px 0;
+}
+
+.main-heading > span {
+  font-size: 10px;
+  color: #d6bfa6;
+  letter-spacing: 2px;
+}
+
+.envelope-stage {
+  width: min(90vw, 480px);
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1200px;
+  z-index: 3;
+}
+
+.envelope {
+  width: 340px;
+  height: 220px;
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 25px 30px rgba(0,0,0,0.4));
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #e9d3a9;
+  border: 2px solid #c59b5d;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.envelope-pocket {
+  position: absolute;
+  inset: 0;
+  background: #d8b985;
+  clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+  z-index: 4;
+  border-radius: 3px;
+}
+
+.envelope-pocket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #e7cfaa, #c9a474);
+  clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+}
+
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(140deg, #f4e3c1, #c8a477);
+  clip-path: polygon(0 0, 100% 0, 50% 62%);
+  transform-origin: top center;
+  backface-visibility: visible;
+  z-index: 5;
+  border-top: 2px solid #f4dcae;
+}
+
+.wax-seal {
+  position: absolute;
+  top: 87px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c75b4c, #771e28 75%);
+  border: 2px solid #d5a35d;
+  box-shadow: 0 4px 12px #58202a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 7;
+}
+
+.wax-seal span {
+  font-size: 23px;
+  color: #e9c68d;
+}
+
+.envelope-name {
+  position: absolute;
+  bottom: 17px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  z-index: 6;
+  color: #765033;
+  pointer-events: none;
+}
+
+.envelope-name span {
+  font-family: 'Great Vibes', cursive;
+  font-size: 29px;
+  display: block;
+}
+
+.envelope-name small {
+  font-size: 7px;
+  letter-spacing: 3px;
+}
+
+.invitation-card {
+  position: absolute;
+  width: 290px;
+  height: 390px;
+  left: 25px;
+  top: -90px;
+  background: #fff9ed;
+  padding: 8px;
+  z-index: 2;
+  color: #633a2e;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.card-border {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #c9a363;
+  outline: 1px solid #e0cba3;
+  outline-offset: -5px;
+  padding: 12px;
+  text-align: center;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: space-around;
+}
+
+.card-top {
+  font-size: 10px;
+  color: #a27a3e;
+}
+
+.card-flower {
+  font-size: 30px;
+  color: #b58a4e;
+}
+
+.card-subtitle {
+  font-size: 6px;
+  letter-spacing: 2px;
+}
+
+.card-content h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 34px;
+  font-weight: 400;
+  color: #8b3940;
+}
+
+.card-message {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  line-height: 1.5;
+  max-width: 220px;
+}
+
+.couple-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 29px;
+  color: #853b3c;
+}
+
+.couple-names small {
+  font-size: 18px;
+  color: #b38b50;
+}
+
+.card-divider {
+  color: #ba9253;
+  font-size: 14px;
+}
+
+.event-date {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.event-time {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.event-venue {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.card-footer {
+  font-family: 'Great Vibes', cursive;
+  font-size: 18px;
+  color: #a77c45;
+}
+
+.open-button {
+  margin-top: 20px;
+  padding: 15px 28px;
+  background: linear-gradient(120deg, #e5c58c, #bd9255);
+  border: 1px solid #f5dfb4;
+  color: #381720;
+  font-size: 10px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  z-index: 10;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+}
+
+.open-button span {
+  margin-left: 12px;
+}
+
+.close-button {
+  margin-top: 15px;
+  background: transparent;
+  border: 1px solid #cba66d;
+  padding: 12px 24px;
+  color: #f0d8ae;
+  font-size: 9px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.bottom-label {
+  position: absolute;
+  bottom: 28px;
+  font-size: 8px;
+  letter-spacing: 4px;
+  color: #c8a77b;
+}
+
+.bottom-label span {
+  color: #d89c80;
+  margin-left: 5px;
+}
+
+@media (max-width: 480px) {
+  .main-heading {
+    margin-bottom: 15px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .envelope {
+    transform: scale(0.85);
+  }
+
+  .envelope-stage {
+    height: 310px;
+  }
+
+  .invitation-card {
+    width: 270px;
+    left: 35px;
+  }
+
+  .top-label {
+    font-size: 8px;
+    letter-spacing: 3px;
+  }
+
+  .main-heading > span {
+    font-size: 8px;
   }
 }

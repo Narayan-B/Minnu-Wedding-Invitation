@@ -1,0 +1,66 @@
+.wedding-page { justify-content: flex-start; padding: 80px 15px 70px; }
+
+.petals { position: absolute; inset: 0; overflow: hidden; pointer-events: none; perspective: 600px; z-index: 1; }
+.petals span {
+  position: absolute; top: 0;
+  background: linear-gradient(135deg, #f3a6a6, #a9324c);
+  border-radius: 80% 0 80% 0;
+  opacity: 0; animation: fall linear infinite;
+}
+@keyframes fall {
+  0%   { transform: translate3d(0, -40px, var(--depth)) rotate3d(1, 1, 0, 0deg); opacity: 0; }
+  10%, 85% { opacity: .7; }
+  100% { transform: translate3d(60px, 1400px, var(--depth)) rotate3d(1, 1, .5, 720deg); opacity: 0; }
+}
+
+.tilt-area { perspective: 1200px; touch-action: pan-y; }
+.tilt-inner { transform-style: preserve-3d; transition: transform .2s ease-out; }
+
+.flip-wrap { z-index: 3; display: flex; flex-direction: column; align-items: center; animation: rise 1s cubic-bezier(.22,1,.36,1) both; }
+@keyframes rise {
+  from { opacity: 0; transform: perspective(1200px) translateY(100px) rotateX(45deg) scale(.7); }
+  to   { opacity: 1; transform: perspective(1200px) translateY(0) rotateX(0) scale(1); }
+}
+.flip-card {
+  display: block; position: relative; width: min(86vw, 340px); height: 500px;
+  background: none; border: 0; cursor: pointer; font-family: inherit;
+  transform-style: preserve-3d; transition: transform 1s cubic-bezier(.22,1,.36,1);
+}
+.flip-card.flipped { transform: rotateY(180deg); }
+.face {
+  position: absolute; inset: 0; display: block; padding: 10px;
+  background: #fff9ed; color: #633a2e; box-shadow: 0 25px 50px rgba(0,0,0,.45);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.face-back { transform: rotateY(180deg); }
+.face-border {
+  height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-around;
+  padding: 16px; text-align: center; border: 1px solid #c9a363; outline: 1px solid #e0cba3; outline-offset: -6px;
+}
+.face .script { font-family: 'Great Vibes', cursive; color: #8b3940; }
+.face .title { font-size: 36px; }
+.face .card-subtitle.big { font-size: 8px; }
+.face .card-message { font-size: 15px; }
+.face .event-venue { font-size: 16px; }
+.flip-hint { margin-top: 18px; font-size: 9px; letter-spacing: 3px; color: #d9b77d; }
+
+.extra-section { width: min(100%, 560px); margin-top: 60px; text-align: center; z-index: 3; }
+.extra-section h3 { font-family: 'Great Vibes', cursive; font-size: 40px; font-weight: 400; margin-bottom: 16px; }
+.extra-section > p { font-size: 12px; color: #d6bfa6; margin-bottom: 16px; }
+
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.count-box { perspective: 400px; padding: 16px 4px; background: rgba(255,255,255,.06); border: 1px solid #cba66d; border-radius: 8px; }
+.count-box strong { display: block; font-family: 'Cormorant Garamond', serif; font-size: 34px; animation: tick .5s ease-out; }
+.count-box small { font-size: 8px; letter-spacing: 2px; color: #d9b77d; }
+@keyframes tick { from { transform: rotateX(-90deg); opacity: 0; } to { transform: rotateX(0); opacity: 1; } }
+
+.map-frame { height: 320px; padding: 6px; border: 1px solid #cba66d; border-radius: 12px; box-shadow: 0 20px 40px rgba(0,0,0,.4); }
+.map-frame iframe { width: 100%; height: 100%; border: 0; border-radius: 8px; }
+.map-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+.map-actions a { padding: 13px 20px; border: 1px solid #cba66d; color: #f0d8ae; font-size: 9px; letter-spacing: 2px; text-decoration: none; }
+.map-actions a:first-child { background: linear-gradient(120deg, #e5c58c, #bd9255); color: #381720; }
+
+@media (prefers-reduced-motion: reduce) {
+  .petals { display: none; }
+  .flip-wrap, .count-box strong { animation: none; }
+}
