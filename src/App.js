@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import weddingMusic from "./wedding_music.mp3";
+import weddingMusic from "./wedding_musi2c.mp3";
 
 // ✏️ Edit your invitation details here
 const EVENT = {
